@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AICA Keynote</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Inter+Tight:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#000;--fg:#f5f5f7;--mut:#86868b;--blue:#2997ff;--coral:#ff7a59;--green:#30d158;--gold:#ffd60a;--card:#121214;--line:#2a2a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--fg);font-family:Inter,system-ui,sans-serif;overflow:hidden;height:100%}
+#deck{position:fixed;inset:0;display:grid;place-items:center}
+.slide{position:absolute;width:1920px;height:1080px;overflow:hidden;background:#000;opacity:0;pointer-events:none;transition:opacity .7s ease;transform-origin:center}
+.slide.on{opacity:1;pointer-events:auto}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 160px}
+h1,h2,.big{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:150px}h2{font-size:104px}
+.sub{font-size:44px;color:var(--mut);font-weight:500;margin-top:34px;line-height:1.3;letter-spacing:-.01em}
+.grad{background:linear-gradient(90deg,#2997ff,#a259ff 55%,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.warm{background:linear-gradient(90deg,#ffd60a,#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kick{font:600 26px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-bottom:28px}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.45;pointer-events:none}
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone{border-radius:58px;background:#0d0d0f;padding:12px;box-shadow:0 0 0 2px #2c2c30,0 60px 140px -40px rgba(41,151,255,.35)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:48px}
+.src{position:absolute;bottom:44px;left:0;right:0;text-align:center;font:500 20px Inter;color:#58585d;letter-spacing:.04em}
+/* builds: children with .b appear one after another when the slide is on */
+.b{opacity:0;transform:translateY(30px)}
+.on .b{animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}
+.on .b1{animation-delay:.25s}.on .b2{animation-delay:.9s}.on .b3{animation-delay:1.6s}.on .b4{animation-delay:2.3s}.on .b5{animation-delay:3s}.on .b6{animation-delay:3.7s}.on .b7{animation-delay:4.4s}
+@keyframes in{to{opacity:1;transform:none}}
+.zoom{animation:none}.on .zoom{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.print .slide{position:relative;opacity:1;margin:0 auto}
+.print .b{opacity:1;transform:none;animation:none!important}.print .zoom{animation:none!important}
+.print #deck{position:static;display:block}.print{overflow:visible;height:auto}
+/* infographic bits */
+.flow{display:flex;align-items:center;gap:0;margin-top:90px}
+.node{width:210px;display:flex;flex-direction:column;align-items:center;gap:22px}
+.node i{width:150px;height:150px;border-radius:42px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:72px}
+.node span{font:600 30px Inter;color:var(--fg)}
+.link{width:120px;height:4px;background:repeating-linear-gradient(90deg,#3a3a3f 0 14px,transparent 14px 26px);position:relative;margin-bottom:60px}
+.link::after{content:"✕";position:absolute;left:50%;top:-30px;transform:translateX(-50%);color:#ff453a;font:700 40px Inter}
+.steps{display:flex;gap:40px;margin-top:80px}
+.step{width:330px;text-align:center}
+.step .ic{width:170px;height:170px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:80px;background:radial-gradient(circle at 30% 30%,#1d1d22,#0b0b0d);border:1px solid var(--line)}
+.step b{display:block;font:700 38px "Inter Tight";margin-top:30px;letter-spacing:-.02em}
+.step small{display:block;font:500 26px Inter;color:var(--mut);margin-top:10px;line-height:1.35}
+.arrow{font:300 60px Inter;color:#3a3a3f;align-self:center;margin-top:-90px}
+.stat{font-family:"Inter Tight";font-weight:800;letter-spacing:-.05em;line-height:.9}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;width:1600px;margin-top:80px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:36px;padding:40px 30px;text-align:center}
+.cell .stat{font-size:130px}
+.cell p{font:500 28px Inter;color:var(--mut);margin-top:16px}
+</style></head>
+<body><div id="deck">
+
+<!-- 1 · Opening -->
+<section class="slide"><div class="glow" style="width:900px;height:900px;left:510px;top:90px;background:#2997ff"></div>
+<div class="c"><img class="b b1" src="img/logo.png" style="height:120px;filter:brightness(0) invert(1)"><h1 class="b b2" style="margin-top:50px;font-size:120px">Care that doesn't<br>get <span class="grad">forgotten.</span></h1></div></section>
+
+<!-- 2 · Question -->
+<section class="slide"><div class="c"><div class="kick b b1">A quick show of hands</div><h2 class="b b2" style="font-size:118px">Who here has someone<br>they love on a <span class="warm">daily medicine?</span></h2></div></section>
+
+<!-- 3 · Question 2 -->
+<section class="slide"><div class="c"><h2 class="b b1" style="font-size:118px">Now keep it up if you're<br><span class="grad">100% sure</span> they took<br>this morning's dose.</h2></div></section>
+
+<!-- 4 · 50% -->
+<section class="slide"><img class="full zoom" src="img/il-confused.png" style="opacity:.35"><div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 50% 50%,rgba(0,0,0,.2),#000 85%)"></div>
+<div class="c"><div class="stat b b1 warm" style="font-size:420px">~50%</div><p class="sub b b2" style="color:#d2d2d7;font-size:52px;margin-top:10px">of patients on long-term medicines don't take them as prescribed.</p><p class="sub b b3" style="font-size:40px">Very often, the dose is simply forgotten.</p></div><div class="src">WHO · Adherence to long-term therapies</div></section>
+
+<!-- 5 · Broken journey -->
+<section class="slide"><div class="c"><div class="kick b b1">The journey today</div><h2 class="b b1">Every handover <span class="warm">drops something.</span></h2>
+<div class="flow b b2"><div class="node"><i>🩺</i><span>Doctor</span></div><div class="link"></div><div class="node"><i>📄</i><span>Paper Rx</span></div><div class="link"></div><div class="node"><i>🏪</i><span>Chemist</span></div><div class="link"></div><div class="node"><i>🏠</i><span>Home</span></div><div class="link"></div><div class="node"><i>❓</i><span>Did they take it?</span></div></div>
+<p class="sub b b3">Nobody sees the whole journey. So the family carries it.</p></div></section>
+
+<!-- 6 · Far away -->
+<section class="slide"><img class="full zoom" src="img/il-faraway.png"><div style="position:absolute;inset:0;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 38%,transparent 65%)"></div>
+<div style="position:absolute;left:0;right:0;bottom:110px;text-align:center"><h2 class="b b1" style="font-size:92px">Mummy is in Lucknow. <span class="warm">She's 1,200 km away.</span></h2><p class="sub b b2" style="color:#e5e5ea">Every morning: "Dawai li?" &nbsp;"Haan, le li." &nbsp;And she never really knows.</p></div></section>
+
+<!-- 7 · Introducing -->
+<section class="slide"><div class="glow" style="width:1100px;height:700px;left:410px;top:300px;background:#a259ff;opacity:.35"></div>
+<div class="c"><div class="kick b b1">Introducing</div><img class="b b2" src="img/logo.png" style="height:150px;filter:brightness(0) invert(1)"><h1 class="b b3" style="font-size:130px;margin-top:40px"><span class="grad">AICA Patient.</span></h1><p class="sub b b4">One prescription. Shared by everyone who cares.</p></div></section>
+
+<!-- 8 · How it works -->
+<section class="slide"><div class="c"><div class="kick b b1">How it works</div><h2 class="b b1">Paper in. <span class="grad">Alarms out.</span></h2>
+<div class="steps"><div class="step b b2"><div class="ic">📸</div><b>Snap</b><small>Photograph the paper prescription</small></div><div class="arrow b b2">→</div><div class="step b b3"><div class="ic">✨</div><b>AI reads</b><small>Even a doctor's handwriting</small></div><div class="arrow b b3">→</div><div class="step b b4"><div class="ic">✅</div><b>You confirm</b><small>Every medicine, against the photo</small></div><div class="arrow b b4">→</div><div class="step b b5"><div class="ic">⏰</div><b>Alarm</b><small>For every single dose</small></div></div></div></section>
+
+<!-- 9 · Film -->
+<section class="slide" data-video="1"><video id="film" src="aica-film.mp4" poster="img/film-poster.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000" preload="auto" playsinline></video></section>
+
+<!-- 10 · Four things -->
+<section class="slide"><div class="c" style="padding:0 100px"><h2 class="b b1" style="font-size:88px">Four things it does <span class="grad">after the visit.</span></h2>
+<div style="display:flex;gap:56px;margin-top:70px;align-items:flex-start">
+<div class="b b2" style="width:330px"><div class="phone" style="width:300px;height:620px;margin:0 auto"><img src="img/rx-confirmed.png"></div><p style="font:700 34px 'Inter Tight';margin-top:28px">Prescription management</p></div>
+<div class="b b3" style="width:330px"><div class="phone" style="width:300px;height:620px;margin:0 auto"><img src="img/care.png"></div><p style="font:700 34px 'Inter Tight';margin-top:28px">Alarm system</p></div>
+<div class="b b4" style="width:330px"><div class="phone" style="width:300px;height:620px;margin:0 auto"><img src="img/vitals.png"></div><p style="font:700 34px 'Inter Tight';margin-top:28px">Vital tracking</p></div>
+<div class="b b5" style="width:330px"><div class="phone" style="width:300px;height:620px;margin:0 auto"><img src="img/diary.png"></div><p style="font:700 34px 'Inter Tight';margin-top:28px">Care diary</p></div>
+</div></div></section>
+
+<!-- 11 · Ecosystem -->
+<section class="slide"><div class="c"><div class="kick b b1">The ecosystem</div><h2 class="b b1" style="font-size:92px">A patient is <span class="grad">never alone.</span></h2>
+<div class="b b2" style="position:relative;width:1300px;height:620px;margin-top:40px">
+<svg width="1300" height="620" style="position:absolute;inset:0"><g stroke="#2997ff" stroke-width="3" stroke-dasharray="10 10" opacity=".7"><line x1="650" y1="330" x2="220" y2="140"/><line x1="650" y1="330" x2="1080" y2="140"/><line x1="650" y1="330" x2="220" y2="520"/><line x1="650" y1="330" x2="1080" y2="520"/></g></svg>
+<div style="position:absolute;left:520px;top:200px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#1f4bf2,#0b1530);display:grid;place-items:center;box-shadow:0 0 120px rgba(41,151,255,.5)"><div><div style="font-size:70px">📄</div><div style="font:700 30px 'Inter Tight'">One prescription</div></div></div>
+<div class="b b3" style="position:absolute;left:60px;top:40px;width:320px"><img src="img/il-p-grandma.png" style="width:150px;height:150px;border-radius:50%;object-fit:cover"><p style="font:700 32px 'Inter Tight'">Patient</p><p style="font:500 24px Inter;color:var(--mut)">Alarms, refills, diary</p></div>
+<div class="b b4" style="position:absolute;left:920px;top:40px;width:320px"><img src="img/il-p-pharm.png" style="width:150px;height:150px;border-radius:50%;object-fit:cover"><p style="font:700 32px 'Inter Tight'">Pharmacy</p><p style="font:500 24px Inter;color:var(--mut)">Knows when a refill is due</p></div>
+<div class="b b5" style="position:absolute;left:60px;top:400px;width:320px"><img src="img/il-p-doctor.png" style="width:150px;height:150px;border-radius:50%;object-fit:cover"><p style="font:700 32px 'Inter Tight'">Clinic</p><p style="font:500 24px Inter;color:var(--mut)">History before the visit</p></div>
+<div class="b b6" style="position:absolute;left:920px;top:400px;width:320px"><div style="width:150px;height:150px;border-radius:50%;margin:0 auto;background:#1c1c20;display:grid;place-items:center;font-size:72px">👨‍👩‍👧</div><p style="font:700 32px 'Inter Tight'">Family</p><p style="font:500 24px Inter;color:var(--mut)">Follows from anywhere</p></div>
+</div></div></section>
+
+<!-- 12 · Evidence -->
+<section class="slide"><div class="c"><div class="kick b b1">We went out and asked</div><h2 class="b b1" style="font-size:92px">Built with the people <span class="grad">who use it.</span></h2>
+<div class="grid4"><div class="cell b b2"><div class="stat">250</div><p>patients</p></div><div class="cell b b3"><div class="stat">100</div><p>doctors</p></div><div class="cell b b4"><div class="stat">100</div><p>pharmacies</p></div><div class="cell b b5" style="background:linear-gradient(160deg,#1f4bf2,#0b1530);border-color:#1f4bf2"><div class="stat">50+</div><p style="color:#d6defa">patients signed up for beta</p></div></div></div></section>
+
+<!-- 13 · Market -->
+<section class="slide"><div class="c"><div class="kick b b1">The market · India, per year</div>
+<div style="display:flex;align-items:center;gap:120px;margin-top:20px">
+<div class="b b2" style="position:relative;width:640px;height:640px"><div style="position:absolute;inset:0;border-radius:50%;background:#14141a;border:1px solid #2a2a2e"></div><div style="position:absolute;left:110px;top:220px;width:420px;height:420px;border-radius:50%;background:#1b2350"></div><div style="position:absolute;left:220px;top:440px;width:200px;height:200px;border-radius:50%;background:linear-gradient(160deg,#2997ff,#a259ff);box-shadow:0 0 80px rgba(41,151,255,.6)"></div></div>
+<div style="text-align:left"><div class="b b2"><div class="kick" style="margin:0">TAM</div><div class="stat" style="font-size:120px">₹27,173 Cr</div></div><div class="b b3" style="margin-top:40px"><div class="kick" style="margin:0">SAM · urban India</div><div class="stat" style="font-size:120px;color:#9fb4ff">₹9,800 Cr</div></div><div class="b b4" style="margin-top:40px"><div class="kick" style="margin:0">SOM · 3 years</div><div class="stat grad" style="font-size:150px">₹13 Cr</div></div></div></div></div>
+<div class="src">NMC · AIOCD · UNFPA India Ageing 2023 · World Bank. SAM and SOM are our assumptions, to be replaced with Lucknow pilot data.</div></section>
+
+<!-- 14 · Business -->
+<section class="slide"><div class="c"><div class="kick b b1">Business model</div><h2 class="b b1">Free to start. <span class="warm">₹20 a day for Pro.</span></h2><p class="sub b b2">Less than a cup of chai.</p>
+<div class="grid4" style="grid-template-columns:repeat(3,1fr);width:1500px"><div class="cell b b3"><p style="margin:0 0 12px;color:#f5f5f7;font-weight:700">Families</p><div class="stat" style="font-size:96px">₹600</div><p>/ month · Pro</p></div><div class="cell b b4"><p style="margin:0 0 12px;color:#f5f5f7;font-weight:700">Pharmacies</p><div class="stat" style="font-size:96px">₹600</div><p>/ month · refills</p></div><div class="cell b b5"><p style="margin:0 0 12px;color:#f5f5f7;font-weight:700">Clinics</p><div class="stat" style="font-size:96px">₹50–500</div><p>/ day · AI queue</p></div></div></div></section>
+
+<!-- 15 · GTM -->
+<section class="slide"><div class="c"><div class="kick b b1">Go-to-market</div><h2 class="b b1">Patients first. <span class="grad">The rest follows.</span></h2>
+<div style="display:flex;align-items:center;gap:30px;margin-top:90px">
+<div class="cell b b2" style="width:420px"><div style="font-size:64px">📱</div><p style="color:#f5f5f7;font:700 36px 'Inter Tight'">1 · Patients</p><p>Free on Google Play</p></div><div class="arrow b b3" style="margin:0">→</div>
+<div class="cell b b3" style="width:420px"><div style="font-size:64px">🏪</div><p style="color:#f5f5f7;font:700 36px 'Inter Tight'">2 · Pharmacies</p><p>Refills bring patients back</p></div><div class="arrow b b4" style="margin:0">→</div>
+<div class="cell b b4" style="width:420px"><div style="font-size:64px">🩺</div><p style="color:#f5f5f7;font:700 36px 'Inter Tight'">3 · Clinics</p><p>Their patients are already on AICA</p></div></div>
+<p class="sub b b5">Lucknow now &nbsp;→&nbsp; metro cities next</p></div></section>
+
+<!-- 16 · Unit economics -->
+<section class="slide"><div class="c"><div class="kick b b1">Unit economics · one Pro family, one month</div>
+<div class="stat b b2 grad" style="font-size:300px">89.5%</div><p class="sub b b2" style="margin-top:0">gross margin</p>
+<div class="b b3" style="width:1300px;margin-top:70px"><div style="display:flex;height:70px;border-radius:20px;overflow:hidden"><div style="width:10.5%;background:#ff7a59"></div><div style="flex:1;background:linear-gradient(90deg,#2997ff,#a259ff)"></div></div><div style="display:flex;justify-content:space-between;font:600 30px Inter;margin-top:20px"><span style="color:#ff7a59">₹63 AI cost</span><span>₹600 price</span></div></div>
+<p class="sub b b4">Rising to 96% as our models learn from every correction.</p></div></section>
+
+<!-- 17 · Why invest in me -->
+<section class="slide"><div style="position:absolute;left:180px;top:170px;width:560px;height:740px;border-radius:44px;overflow:hidden" class="b b1"><img src="img/vyom.jpg" style="width:100%;height:100%;object-fit:cover;object-position:38% 30%"></div>
+<div style="position:absolute;left:860px;top:0;bottom:0;right:160px;display:flex;flex-direction:column;justify-content:center">
+<div class="kick b b1">Why invest in me</div><h2 class="b b1" style="font-size:96px">Vyom Ahuja</h2><p class="b b1" style="font:500 30px Inter;color:var(--mut);margin-top:14px">16 · Founder & builder · Lucknow</p>
+<div style="margin-top:60px;display:flex;flex-direction:column;gap:30px">
+<p class="b b2" style="font:600 44px 'Inter Tight';letter-spacing:-.02em">A to Z builder. <span style="color:var(--mut);font-weight:500">Idea, code, launch.</span></p>
+<p class="b b3" style="font:600 44px 'Inter Tight';letter-spacing:-.02em">A learning journey. <span style="color:var(--mut);font-weight:500">Every product taught the next.</span></p>
+<p class="b b4" style="font:600 44px 'Inter Tight';letter-spacing:-.02em">A people person. <span style="color:var(--mut);font-weight:500">I build with users, not for them.</span></p></div>
+<div class="b b5" style="margin-top:64px;padding-top:30px;border-top:1px solid #2a2a2e;display:flex;align-items:center;gap:22px"><span style="font-size:40px">🏅</span><p style="font:500 28px Inter;color:#d2d2d7;line-height:1.4"><span class="warm" style="font-weight:700">Pradhan Mantri Rashtriya Bal Puraskar</span><br>Recognised by the Prime Minister of India</p></div>
+</div></section>
+
+<!-- 18 · Built from A to Z -->
+<section class="slide"><div class="c"><div class="kick b b1">Built from A to Z</div><h2 class="b b1" style="font-size:92px">Every product <span class="grad">taught the next.</span></h2>
+<div class="b b2" style="position:relative;width:1560px;margin-top:110px">
+<div style="position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,#3a3a3f,#2997ff 70%,#a259ff)"></div>
+<div style="display:flex;justify-content:space-between;text-align:left">
+<div class="b b2" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#3a3a3f"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">Strategy board game</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Age 13 · sold door to door</p></div>
+<div class="b b3" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#3a3a3f"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">Digital queues</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Queue management</p></div>
+<div class="b b3" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#3a3a3f"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">DigiParking</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Digital parking</p></div>
+<div class="b b4" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#5a6cff"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">Naam Dekho</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Startup name search</p></div>
+<div class="b b4" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#5a6cff"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">Shark Trials</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">AI pitch practice</p></div>
+<div class="b b5" style="width:220px"><div style="width:24px;height:24px;border-radius:50%;background:#2997ff"></div><p style="font:700 30px 'Inter Tight';margin-top:28px">Tetr Forum</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Campus feedback board</p></div>
+<div class="b b6" style="width:200px"><div style="width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2997ff,#a259ff);box-shadow:0 0 30px #a259ff"></div><p style="font:700 30px 'Inter Tight';margin-top:28px" class="grad">AICA</p><p style="font:500 22px Inter;color:var(--mut);margin-top:6px">Live on Google Play</p></div>
+</div></div></div></section>
+
+<!-- 19 · The ask -->
+<section class="slide"><div class="glow" style="width:900px;height:700px;left:510px;top:190px;background:#2997ff;opacity:.22"></div>
+<div class="c"><div class="kick b b1">The raise</div><div class="stat b b2" style="font-size:260px">₹50 <span class="grad">lakh</span></div>
+<div class="b b3" style="display:flex;gap:40px;margin-top:70px">
+<div class="cell" style="width:560px;text-align:left;padding:40px 44px"><div style="font-size:52px">🌍</div><p style="color:#f5f5f7;font:700 40px 'Inter Tight';margin-top:18px">International expansion</p><p>UAE &amp; Gulf first: families abroad caring for parents in India</p></div>
+<div class="cell" style="width:560px;text-align:left;padding:40px 44px"><div style="font-size:52px">📣</div><p style="color:#f5f5f7;font:700 40px 'Inter Tight';margin-top:18px">Marketing</p><p>Reach families, pharmacies and clinics at scale</p></div>
+</div></div></section>
+
+<!-- 18 · One more thing -->
+<section class="slide"><div class="glow" style="width:900px;height:900px;left:510px;top:90px;background:#30d158;opacity:.25"></div>
+<div class="c"><div class="kick b b1">One more thing</div><h2 class="b b2" style="font-size:120px">It's <span class="grad">live.</span> It's <span class="warm">free.</span></h2>
+<div class="b b3" style="display:flex;align-items:center;gap:60px;margin-top:60px"><div style="background:#fff;border-radius:36px;padding:28px"><img src="img/play-qr.svg" style="width:300px;height:300px;display:block"></div><p style="font:600 44px 'Inter Tight';text-align:left;line-height:1.25">AICA Patient<br><span style="color:var(--mut);font-weight:500">on Google Play, today.</span></p></div></div></section>
+
+<!-- 19 · Thank you -->
+<section class="slide"><img class="b b1" src="img/il-namaste.png" style="position:absolute;left:310px;top:40px;width:1300px;height:731px;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse 70% 75% at 50% 45%,#000 60%,transparent 100%)">
+<div style="position:absolute;left:0;right:0;bottom:90px;text-align:center"><h2 class="b b2" style="font-size:110px">Thank you. <span class="warm">Dhanyavaad.</span></h2><p class="sub b b3" style="color:#e5e5ea;margin-top:20px">AICA · Care that doesn't get forgotten.</p></div></section>
+
+</div>
+<script>
+const S=[...document.querySelectorAll('.slide')]; let i=0;
+const print=new URLSearchParams(location.search).has('print');
+if(print){document.documentElement.classList.add('print');document.body.classList.add('print');S.forEach(s=>s.classList.add('on'));}
+function fit(){ if(print) return; const k=Math.min(innerWidth/1920, innerHeight/1080); S.forEach(s=>s.style.transform='scale('+k+')'); }
+function show(n){ i=Math.max(0,Math.min(S.length-1,n)); S.forEach((s,j)=>{ s.classList.toggle('on', j===i); }); const v=document.getElementById('film'); if(S[i].dataset.video){ v.currentTime=0; v.play().catch(()=>{}); } else { v.pause(); } location.hash=i+1; }
+addEventListener('resize',fit); fit();
+addEventListener('keydown',e=>{ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)) show(i+1); if(['ArrowLeft','PageUp','Backspace'].includes(e.key)) show(i-1); if(e.key==='f') document.documentElement.requestFullscreen?.(); if(e.key==='Home') show(0); });
+addEventListener('click',e=>{ if(e.target.tagName!=='VIDEO') show(i+1); });
+if(!print) show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
